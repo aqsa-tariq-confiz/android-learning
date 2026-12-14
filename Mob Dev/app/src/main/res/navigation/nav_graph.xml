@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/songListFragment">
+
+    <fragment
+        android:id="@+id/songListFragment"
+        android:name="com.example.taskmanager.SongListFragment"
+        android:label="Songs">
+
+        <action
+            android:id="@+id/action_list_to_detail"
+            app:destination="@id/songDetailFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/songDetailFragment"
+        android:name="com.example.taskmanager.SongDetailFragment"
+        android:label="Song">
+
+        <argument
+            android:name="title"
+            app:argType="string"/>
+        <argument
+            android:name="artist"
+            app:argType="string"/>
+        <argument
+            android:name="desc"
+            app:argType="string"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.taskmanager.SettingsFragment"
+        android:label="Settings">
+
+    </fragment>
+
+</navigation>
