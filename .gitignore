@@ -1,0 +1,22 @@
+# Build output and caches
+build/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# IDE files (each developer's Android Studio setup)
+.idea/
+*.iml
+
+# Machine-specific SDK path
+local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Personal notes and documents, not part of the projects
+*.pdf
+Android info.txt
