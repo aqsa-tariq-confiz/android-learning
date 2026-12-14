@@ -1,0 +1,19 @@
+# Normalize line endings for text files
+* text=auto
+
+# Never convert line endings in binary files (would corrupt them)
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.jar  binary
+*.keystore binary
+*.jks  binary
+
+# Shell scripts must keep LF so they run on macOS/Linux
+gradlew text eol=lf
+*.sh    text eol=lf
+
+# Windows scripts keep CRLF
+*.bat text eol=crlf
