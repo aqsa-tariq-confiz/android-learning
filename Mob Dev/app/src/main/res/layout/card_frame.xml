@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:background="@color/purple"
+    android:padding="16dp"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        >
+   <ImageView
+       android:layout_width="64dp"
+       android:layout_height="64dp"
+       android:src="@mipmap/ic_launcher"
+       android:contentDescription="@string/frame_layout"
+
+       />
+    <View
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="bottom|end"
+        android:background="@drawable/dot_online"
+        />
+    </FrameLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Aqsa"
+        android:layout_marginStart="76dp"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="aqsa.tariq@systemsltd.com"
+        android:layout_marginStart="76dp"
+        android:layout_marginTop="18dp"
+        android:textSize="14sp"
+        android:textColor="@color/gray"
+        />
+
+    <Button
+        android:id="@+id/btn_follow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:text="Follow"
+        android:textStyle="bold"
+        />
+
+</FrameLayout>
