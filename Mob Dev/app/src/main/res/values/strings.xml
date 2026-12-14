@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">TaskManager</string>
+    <string name="button">Click Me</string>
+    <string name="back">&lt;</string>
+    <string name="now_playing">Now Playing</string>
+    <string name="menu">⋮</string>
+    <string name="album">Album Art</string>
+    <string name="song_title">Song Title</string>
+    <string name="artist_name">Artist Name</string>
+    <string name="linear_layout">Linear Layout</string>
+    <string name="relative_layout">Relative Layout</string>
+    <string name="frame_layout">Frame Layout</string>
+    <string name="constraint_layout">Constraint Layout</string>
+    <string name="txt_detail_desc">This is a desc for every song detail page. I wanna test it
+        how it looks like when we put textView as a desc.
+    </string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="add_to_favorites">Add To Favorites</string>
+    <string name="clear_history">Clear History</string>
+    <string name="clear_history_title">Clear history?</string>
+    <string name="clear_history_message">This removes your recently played songs.</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="clear">Clear</string>
+    <string name="cancel">Cancel</string>
+</resources>
