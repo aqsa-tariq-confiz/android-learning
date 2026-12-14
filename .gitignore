@@ -17,6 +17,5 @@ local.properties
 .DS_Store
 Thumbs.db
 
-# Personal notes and documents, not part of the projects
-*.pdf
+# Personal notes, not part of the projects
 Android info.txt

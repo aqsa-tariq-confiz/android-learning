@@ -9,6 +9,8 @@ Practice projects from my Android training, covering classic XML views and Jetpa
 
 Each folder is a separate Android Studio project: open the folder itself (not this root) in Android Studio.
 
+The plan these projects follow: [Android Training Plan (4 weeks)](Android_Training_Plan_4_Weeks.pdf).
+
 ## TaskManager (`Mob Dev/`)
 
 Topics practised, in order:
