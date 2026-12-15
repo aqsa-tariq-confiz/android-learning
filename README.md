@@ -9,6 +9,8 @@ Practice projects from my Android training, covering classic XML views and Jetpa
 
 Each folder is a separate Android Studio project: open the folder itself (not this root) in Android Studio.
 
+Day-by-day progress: [Daily Updates](Daily%20Updates).
+
 The plan these projects follow: [Android Training Plan, 30 Nov – 24 Dec 2026](Android_Training_Plan_30Nov_24Dec_2026.pdf).
 
 ## TaskManager (`Mob Dev/`)
