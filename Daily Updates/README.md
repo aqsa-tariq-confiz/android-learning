@@ -4,6 +4,6 @@ One folder per day of practice, named by date (`YYYY-MM-DD`). Each folder has a 
 
 The full apps stay in [`Mob Dev/`](../Mob%20Dev) and [`ComposePlayground/`](../ComposePlayground), where they can be built and run.
 
-| Date | Planned topic | Status |
+| Date | Topic | Status |
 |---|---|---|
-| [2026-12-15](2026-12-15) | Observability: LiveData | In progress |
+| [2026-12-15](2026-12-15) | Threading in Java | Done |
