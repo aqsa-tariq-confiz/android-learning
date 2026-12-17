@@ -47,8 +47,10 @@ public class SongDetailFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Same ViewModel comes back after rotation, so its data survives
-        viewModel = new ViewModelProvider(this).get(SongDetailViewModel.class);
+
+        viewModel = new ViewModelProvider(this, new SongDetailViewModelFactory(new LyricsRepository()))
+                .get(SongDetailViewModel.class);
+
 
         // Safe Args: typed getters generated from nav_graph.xml, no string keys
 //        SongDetailFragmentArgs args = SongDetailFragmentArgs.fromBundle(requireArguments());
@@ -68,15 +70,19 @@ public class SongDetailFragment extends Fragment {
 //        // Subscribe: whenever lyrics changes, show wordCount
 //        wordCount.observe(getViewLifecycleOwner(), txtWordCount::setText); // text->txtWordCount.setText(text)
 
-        // Subscribe: whenever lyrics changes, show it
-        viewModel.getLyrics().observe(getViewLifecycleOwner(), text -> {
-            Log.d("Lyrics", "Observer got: " + text);
-            txtLyrics.setText(text);
+        // One observer: whenever the state changes, draw the whole screen from it
+        viewModel.getUiState().observe(getViewLifecycleOwner(), ui -> {
+            txtTitle.setText(ui.getTitle());
+            if (ui.isLoading()) {
+                txtLyrics.setText("Loading...");
+            } else {
+                txtLyrics.setText(ui.getLyrics() == null ? "" : ui.getLyrics());
+            }
+            txtWordCount.setText(ui.getSummary());
+            btnLyrics.setEnabled(!ui.isLoading());       // can't tap Load twice while loading
         });
 
         btnLyrics.setOnClickListener(v -> viewModel.loadLyrics());
-
-        viewModel.getSummary().observe(getViewLifecycleOwner(), txtWordCount::setText); // will observe wordcount
 
         btnFav.setOnClickListener(v -> {
             viewModel.toggleFavorite();
@@ -88,9 +94,8 @@ public class SongDetailFragment extends Fragment {
                     .show();
         });
 
-        //get Args values for those textViews
+        // Artist and description never change, so they come straight from the arguments
         SongDetailFragmentArgs args = SongDetailFragmentArgs.fromBundle(requireArguments());
-        txtTitle.setText(args.getTitle());
         txtArtist.setText(args.getArtist());
         textDesc.setText(args.getDesc());
     }
