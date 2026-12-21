@@ -3,10 +3,10 @@ package com.example.taskmanager;
 public class Song {
     private final String title;
     private final String artist;
-    private final int id;
+    private final long id;
     private final String desc;
 
-    public Song(int id, String title, String artist, String desc){
+    public Song(long id, String title, String artist, String desc){
         this.title = title;
         this.artist = artist;
         this.id = id;
@@ -20,7 +20,7 @@ public class Song {
     public String getArtist(){
         return artist;
     }
-    public int getId() {return  id;}
+    public long getId() {return  id;}
     public String getDesc(){ return desc;}
 
 }
