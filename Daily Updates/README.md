@@ -6,6 +6,7 @@ The full apps stay in [`Mob Dev/`](../Mob%20Dev) and [`ComposePlayground/`](../C
 
 | Date | Topic | Status |
 |---|---|---|
+| [2026-12-21](2026-12-21) | Local storage, Clean architecture | In progress |
 | [2026-12-18](2026-12-18) | Networking and the repository (continued 21 Dec) | Partly done |
 | [2026-12-17](2026-12-17) | UI state, ViewModel factory and SavedStateHandle | Partly done |
 | [2026-12-16](2026-12-16) | Observability (LiveData) and ViewModel | Partly done |
