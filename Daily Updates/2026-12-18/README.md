@@ -28,7 +28,7 @@ The song list in TaskManager now shows real songs from the public **iTunes Searc
   - **`SongListViewModelFactory`** passes the repository to the ViewModel.
   - **`SongListFragment`** shows a spinner while loading, the list on success, or an error message such as "No internet connection".
 
-The repository version builds, but has not been tested on a device yet.
+The repository version was tested on a phone on 21 December and works.
 
 ## Topics
 
@@ -69,4 +69,4 @@ Copies of the versions at the end of 21 December. The runnable app is in [`Mob D
 
 ## Next
 
-Test the repository version on the phone, then Room (local storage)
+Room (local storage)
