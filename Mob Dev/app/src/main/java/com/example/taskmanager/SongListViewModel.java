@@ -9,7 +9,7 @@ import java.util.List;
 
 public class SongListViewModel extends ViewModel {
 
-    private final MutableLiveData<String> query = new MutableLiveData<>("coldplay");
+    private final MutableLiveData<String> query = new MutableLiveData<>("cold play");
     private final LiveData<Result<List<Song>>> songs;
 
     public SongListViewModel(SongRepository repository) {

@@ -49,8 +49,12 @@ public class SongListFragment extends Fragment {
         });
         recycler.setAdapter(adapter);
 
+        SongRepository repository = new SongRepository(
+                ApiClient.getApi(),
+                AppDatabase.get(requireContext()).songDao());
+
         SongListViewModel viewModel = new ViewModelProvider(this,
-                new SongListViewModelFactory(new SongRepository(ApiClient.getApi())))
+                new SongListViewModelFactory(repository))
                 .get(SongListViewModel.class);
 
         viewModel.getSongs().observe(getViewLifecycleOwner(), result -> {
