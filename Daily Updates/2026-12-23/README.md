@@ -25,7 +25,7 @@ The **Load lyrics** button on the song detail screen used to show placeholder te
 - **`SongDetailViewModel`**: listens to the repository's `LiveData` with `MediatorLiveData` and turns each `Result` into a new `UiState`. The background executor is no longer needed.
 - **`SongDetailUiState`**: now also holds the artist and an error message
 
-The app builds, but the lyrics call has not been tested on a device yet.
+Tested on a phone: tapping "Load lyrics" shows the lyrics from lyrics.ovh.
 
 **3. Home screen**
 
@@ -66,4 +66,4 @@ Copies of today's versions. The runnable app is in [`Mob Dev/`](../../Mob%20Dev)
 
 ## Next
 
-Test the lyrics on a phone, then unit tests and the release build for the 24 December walkthrough
+Unit tests and the release build for the 24 December walkthrough
