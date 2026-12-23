@@ -1,9 +1,7 @@
 package com.example.taskmanager;
 
 import android.os.Bundle;
-import android.util.Log;
 
-import androidx.lifecycle.LiveData;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -12,15 +10,10 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class SongDetailFragment extends Fragment {
     private SongDetailViewModel viewModel;
@@ -30,7 +23,6 @@ public class SongDetailFragment extends Fragment {
     private static final String ARG_ARTIST = "artist";
     private static final String ARG_DESC = "desc";
 
-    // newInstance. Creates the fragment AND packs the song's data into it.
     public static SongDetailFragment newInstance(Song song) {
         SongDetailFragment fragment = new SongDetailFragment();   // 1. make an empty fragment
 
@@ -47,8 +39,9 @@ public class SongDetailFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-
-        viewModel = new ViewModelProvider(this, new SongDetailViewModelFactory(new LyricsRepository()))
+        // The repository now loads real lyrics from lyrics.ovh
+        LyricsRepository repository = new LyricsRepository(LyricsApiClient.getApi());
+        viewModel = new ViewModelProvider(this, new SongDetailViewModelFactory(repository))
                 .get(SongDetailViewModel.class);
 
 
@@ -65,16 +58,14 @@ public class SongDetailFragment extends Fragment {
         TextView txtLyrics = view.findViewById(R.id.txt_lyrics);
         TextView txtWordCount = view.findViewById(R.id.txt_word_count);
 
-//        LiveData<String> wordCount = Transformations.map(lyrics, text ->
-//                text.split(" ").length + " words");
-//        // Subscribe: whenever lyrics changes, show wordCount
-//        wordCount.observe(getViewLifecycleOwner(), txtWordCount::setText); // text->txtWordCount.setText(text)
 
         // One observer: whenever the state changes, draw the whole screen from it
         viewModel.getUiState().observe(getViewLifecycleOwner(), ui -> {
             txtTitle.setText(ui.getTitle());
             if (ui.isLoading()) {
                 txtLyrics.setText("Loading...");
+            } else if (ui.getError() != null) {
+                txtLyrics.setText(ui.getError());           // e.g. "No lyrics found for this song"
             } else {
                 txtLyrics.setText(ui.getLyrics() == null ? "" : ui.getLyrics());
             }
@@ -98,5 +89,7 @@ public class SongDetailFragment extends Fragment {
         SongDetailFragmentArgs args = SongDetailFragmentArgs.fromBundle(requireArguments());
         txtArtist.setText(args.getArtist());
         textDesc.setText(args.getDesc());
+
     }
+
 }

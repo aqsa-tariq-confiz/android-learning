@@ -30,9 +30,6 @@ public class MainActivity extends AppCompatActivity {
         // find the Buttons first
 
         Button btnLinear = findViewById(R.id.btn_linear);
-        Button btnRelative = findViewById(R.id.btn_relative);
-        Button btnFrame = findViewById(R.id.btn_frame);
-        Button btnConstraint = findViewById(R.id.btn_constraint);
         Button btnLinearList = findViewById(R.id.btn_linear_list);
 
         btnLinearList.setOnClickListener(v->{

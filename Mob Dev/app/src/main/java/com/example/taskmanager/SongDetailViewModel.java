@@ -3,19 +3,17 @@ package com.example.taskmanager;
 import android.util.Log;
 
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
 public class SongDetailViewModel extends ViewModel {
 
-    private final MutableLiveData<SongDetailUiState> uiState;
+    // MediatorLiveData: our own state, which can also listen to the repository's LiveData
+    private final MediatorLiveData<SongDetailUiState> uiState = new MediatorLiveData<>();
     private final SavedStateHandle state;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final LyricsRepository repository;
+    private LiveData<Result<String>> lyricsRequest;     // the request we are currently listening to
 
     public SongDetailViewModel(LyricsRepository repository, SavedStateHandle state) {
         Log.d("Lyrics", "ViewModel created");
@@ -24,11 +22,13 @@ public class SongDetailViewModel extends ViewModel {
         this.state = state;
 
         // Start from what was saved (survives process death), or empty
-        uiState = new MutableLiveData<>(new SongDetailUiState(
+        uiState.setValue(new SongDetailUiState(
+                state.get("artist"),
                 state.get("title"),
                 false,
                 state.get("lyrics"),
-                Boolean.TRUE.equals(state.get("favorite"))));
+                Boolean.TRUE.equals(state.get("favorite")),
+                null));
     }
 
     // The fragment can READ and OBSERVE, but not change it
@@ -41,13 +41,22 @@ public class SongDetailViewModel extends ViewModel {
     }
 
     public void loadLyrics() {
-        uiState.setValue(current().withLoading(true));
-        String title = current().getTitle();
-        executor.execute(() -> {
-            String text = repository.fetchLyrics(title);
-            if (text != null) {
-                state.set("lyrics", text);                          // save the small piece for process death
-                uiState.postValue(current().withLyrics(text));
+        // Stop listening to an older request, if there was one
+        if (lyricsRequest != null) {
+            uiState.removeSource(lyricsRequest);
+        }
+
+        lyricsRequest = repository.getLyrics(current().getArtist(), current().getTitle());
+
+        // Turn each Result from the repository into a new UiState
+        uiState.addSource(lyricsRequest, result -> {
+            if (result.status == Result.Status.LOADING) {
+                uiState.setValue(current().withLoading(true));
+            } else if (result.status == Result.Status.SUCCESS) {
+                state.set("lyrics", result.data);                  // save the small piece for process death
+                uiState.setValue(current().withLyrics(result.data));
+            } else {
+                uiState.setValue(current().withError(result.error));
             }
         });
     }
@@ -62,6 +71,5 @@ public class SongDetailViewModel extends ViewModel {
     @Override
     protected void onCleared() {
         Log.d("Lyrics", "ViewModel cleared");
-        executor.shutdownNow();
     }
 }
